@@ -1,16 +1,72 @@
-# Reproduction and extension of the results from *Slime mould algorithm: A new method for stochasstic optimization*
+# Reproduction and extension of the results from *Slime mould algorithm: A new method for stochastic optimization*
 
 by Sofie Appel
 
 ## Abstract
 
-
+The Slime Mould Algorithm (SMA) is a stochastic, population-based optimization algorithm inspired by the foraging behavior of *Physarum polycephalum*. This project reproduces the convergence curve results from the original 2020 SMA paper using the Python mealpy library and investigates whether SMA can be adapted to improve feature selection for machine learning. SMA and a developed version of the algorithm are compared against genetic algorithm and random search approaches using the Madelon dataset. Although genetic algorithm achieved the highest test accuracy (0.8489), both SMA implementations substantially improved upon the baseline SVM accuracy of 0.5833, with SMA selecting the fewest features on average.
 
 ## Demos
+
+### SMA Convergence Curves
+
+The following plots reproduce the convergence behavior of the Slime Mould Algorithm from the original paper.
+
+|| | |
+| :---: | :---:| :---:|
+|![Sphere Convergence Curves](notebooks/img/convergence_curves.png)|![Rosenbrock Convergence Curves](notebooks/img/convergence_curve_rosenbrock.png)|![Rastrigin Convergence Curves](notebooks/img/convergence_curve_ragistrin.png)|
+
+### Feature Selection Performance Comparison
+
+The following plots show the distribution of test accuracy and fitness for feature selection of four algorithms. 
+
+![distributions](results/figures/distributions.png)
+
 
 
 ## Methodology
 
+An investigation into if SMA could improve the performance of a machine learning model, feature selection on the Madelon dataset, was performed. The Madelon dataset is a synthetic dataset designed specifically for testing algorithms of their performance on feature selection. The dataset contains 500 features, 5 of those features are informational and 15 are redundant. The remaining features are noise variables. When SVM is run on all 500 features, the test accuracy is 0.5833 (Guyon). SMA, developed SMA, random search (Random), and genetic algorithm (GA) were all applied to the dataset to compare performance. The parameters of the algorithms were kept consistent and can be seen in Table~\ref{parameters_fs}.
+
+|Parameter| Value|
+|---|---|
+|Population size| 30 |
+|Epochs|  200 |
+|$\lambda$| 0.01|
+|Runs|  30 |
+
+The dataset was first split into 70\%/30\% train/test. The training data was then run through a random forest feature filter that collected the 50 best performing features. Without this filter, the optimizers converged towards feature subsets containing only 1 or 2 features. 
+
+Every iteration, the optimizer assigns a number from 0 to 1 of 50 features. The features above 0.9 were kept, then the subset is scored with a KNN classifier using 3-fold cross-validation. The fitness score assigned is the CV error plus a small penalty for more features as shown in the equation below:
+
+$$Fitness = CV Error + \lambda\frac{N_f}{N}$$
+
+where:
+
+* CV Error is the average classification error from 3-fold cross-validation
+* $\lambda$ is the penalty coefficient (0.01)
+* *$N_f$ is the number of selected features 
+* *N is the total number of available features (50)
+
+Once the search is finished, SVM is trained on the best subset of features, then accuracy is scored on the held out test data. 
+
+
 ## Reproduce
 
 ## Key Findings
+
+The reproduced results in this project show similar outcomes to the original paper in terms of its exploration ability; however, the probe into exploitation found similar results to the GWO and WOA algorithms. 
+
+When applied to a machine learning problem like feature selection, SMA falls short of genetic algorithm and random search. When SVM is run on a 500 feature dataset without feature selection, the test accuracy is 0.5833. When optimization algorithms are applied, test accuracy improves to a range of 0.7800 to 0.8489 with genetic algorithm having the highest test accuracy. 
+
+
+## References 
+Gharehchopogh FS, Ucan A, Ibrikci T, Arasteh B, Isik G. (2023). *Slime mould algorithm: A comprehensive survey of its variants and applications*. Arch Comput Methods Eng. https://pmc.ncbi.nlm.nih.gov/articles/PMC9838547/#Sec40
+
+Guyon, I., Gunn, S., Ben-Hur, A., Dror, G. (2004). *madelon*. OpenML. https://openml.org/search?type=data&sort=version&status=any&order=asc&exact_name=madelon&id=1485
+
+Li, S., Chen, H., Wang, M., Heidari, A., Mirjalili, S. *Slime mould algorithm: A new method for stochastic optimization*. Future Generation Computer Systems. https://doi.org/10.1016/j.future.2020.03.055
+
+Tero et al. (2010) *Rules for biologically inspired adaptive network design*. Science. https://www.science.org/doi/10.1126/science.1177894
+
+Thieu. (2021). *mealpy.bio based package*. MEALPY. https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.bio_based.html#module-mealpy.bio_based.SMA
