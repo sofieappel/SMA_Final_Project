@@ -53,6 +53,53 @@ Once the search is finished, SVM is trained on the best subset of features, then
 
 ## Reproduce
 
+This project was developed using Jupyter Notebooks. The required Python packages are listed in requirements.txt.
+
+### Environment Setup
+
+1. Clone the repository:
+
+```
+git clone https://github.com/sofieappel/SMA_Final_Project.git
+cd SMA_Final_Project
+```
+2. Create and activate a mealpy virtual environment: 
+
+```
+conda create -n mealpy_env python=3.10 -y
+
+conda activate mealpy_env
+
+```
+3. Install the required dependencies:
+
+```
+pip install -r requirements.txt
+```
+4. Register the environment as a Jupyter kernel:
+
+```
+pip install ipykernel
+python -m ipykernel install --user --name mealpy_env --display-name "Python (mealpy_env)"
+```
+
+5. Launch Jupyter Notebook:
+
+```
+jupyter notebook
+```
+
+### Running the Experiments
+
+The project contains two primary notebooks:
+
+| Notebook| Description|
+|---|---|
+| reproduce_results.ipynb | Reproduces the convergence curves from the original Slime Mould Algorithm paper using the mealpy library.|
+| extend_results.ipynb | Applies SMA, developed SMA, genetic algorithm, and random search to the Madelon dataset and compares their feature selection performance.|
+
+Run each notebook from top to bottom to reproduce the corresponding experiments. 
+
 ## Key Findings
 
 The reproduced results in this project show similar outcomes to the original paper in terms of its exploration ability; however, the probe into exploitation found similar results to the GWO and WOA algorithms. 
