@@ -26,7 +26,7 @@ The following plots show the distribution of test accuracy and fitness for featu
 
 ## Methodology
 
-An investigation into if SMA could improve the performance of a machine learning model, feature selection on the Madelon dataset, was performed. The Madelon dataset is a synthetic dataset designed specifically for testing algorithms of their performance on feature selection. The dataset contains 500 features, 5 of those features are informational and 15 are redundant. The remaining features are noise variables. When SVM is run on all 500 features, the test accuracy is 0.5833 (Guyon). SMA, developed SMA, random search (Random), and genetic algorithm (GA) were all applied to the dataset to compare performance. The parameters of the algorithms were kept consistent and can be seen in Table~\ref{parameters_fs}.
+An investigation into if SMA could improve the performance of a machine learning model, feature selection on the Madelon dataset, was performed. The Madelon dataset is a synthetic dataset designed specifically for testing algorithms of their performance on feature selection. The dataset contains 500 features, 5 of those features are informational and 15 are redundant. The remaining features are noise variables. When SVM is run on all 500 features, the test accuracy is 0.5833 (Guyon). SMA, developed SMA, random search (Random), and genetic algorithm (GA) were all applied to the dataset to compare performance. The parameters of the algorithms were kept consistent and can be seen in the table below:
 
 |Parameter| Value|
 |---|---|
@@ -45,8 +45,8 @@ where:
 
 * CV Error is the average classification error from 3-fold cross-validation
 * $\lambda$ is the penalty coefficient (0.01)
-* *$N_f$ is the number of selected features 
-* *N is the total number of available features (50)
+* $N_f$ is the number of selected features 
+* N is the total number of available features (50)
 
 Once the search is finished, SVM is trained on the best subset of features, then accuracy is scored on the held out test data. 
 
@@ -102,9 +102,25 @@ Run each notebook from top to bottom to reproduce the corresponding experiments.
 
 ## Key Findings
 
-The reproduced results in this project show similar outcomes to the original paper in terms of its exploration ability; however, the probe into exploitation found similar results to the GWO and WOA algorithms. 
+### SMA Reproduction
 
-When applied to a machine learning problem like feature selection, SMA falls short of genetic algorithm and random search. When SVM is run on a 500 feature dataset without feature selection, the test accuracy is 0.5833. When optimization algorithms are applied, test accuracy improves to a range of 0.7800 to 0.8489 with genetic algorithm having the highest test accuracy. 
+* Reproduced the convergence curve experiments from the original 2020 Slime Mould Algorithm paper using the Python mealpy library.
+
+* Evaluated the algorithm's convergence behavior across multiple optimization functions to assess its ability to balance exploration and exploitation.
+
+### Feature Selection Extension
+
+* Improved baseline SVM test accuracy from 58.33% to 84.89% using genetic algorithm-based feature selection, an increase of 26.56 percentage points.
+
+* SMA achieved 79.43% test accuracy, improving baseline performance by 21.10 percentage points.
+
+* Developed SMA achieved 78.00% test accuracy, improving baseline performance by 19.67 percentage points.
+
+* SMA selected the fewest features on average (4.57 out of 50), compared to 5.50 for developed SMA, 7.70 for genetic algorithm, and 8.67 for random search.
+
+* Genetic algorithm achieved the lowest average fitness (0.0939) and lowest fitness standard deviation (0.0038) across 30 independent runs.
+
+* Random search outperformed both SMA implementations in test accuracy, achieving 82.06%.
 
 
 ## References 
